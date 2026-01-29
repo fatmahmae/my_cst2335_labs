@@ -10,18 +10,19 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Lab02',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        useMaterial3: true,
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const MyHomePage(title: 'Lab02 Login'),
+      debugShowCheckedModeBanner: false,
     );
   }
 }
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
-
   final String title;
 
   @override
@@ -30,49 +31,38 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
 
+  late TextEditingController loginCtrl;
+  late TextEditingController passCtrl;
 
 
-  var _counter = 30.0;
-  double myFontSize = 30.0;
-  final double maxFontSize = 100.0;
+  String imageSource = "images/question-mark.png";
+  String imageLabel = "Question mark";
 
-
-
-
-  void _increment(){
-    setState(() {
-      if (myFontSize <= maxFontSize - 1) {
-        myFontSize++;
-        _counter++;
-      }
-    });
-
-
-
-    //_incrementFontSize();
-    //_incrementCounter();
+  @override
+  void initState() {
+    super.initState();
+    loginCtrl = TextEditingController();
+    passCtrl = TextEditingController();
   }
 
-  void _incrementFontSize() {
-    setState(() {
-      if (myFontSize <= maxFontSize - 1) {
-        myFontSize++;
-      }
-    });
+  @override
+  void dispose() {
+    loginCtrl.dispose();
+    passCtrl.dispose();
+    super.dispose();
   }
 
-  void _incrementCounter() {
-    setState(() {
-      if (_counter <= maxFontSize - 1) {
-        _counter++;
-      }
-    });
-  }
+  void doLogin() {
+    String typedPassword = passCtrl.text;
 
-  void setNewFontSize(double value) {
     setState(() {
-      myFontSize = value;
-      _counter = value;
+      if (typedPassword == "ASDF") {
+        imageSource = "images/idea.png";     // light bulb
+        imageLabel = "Light bulb";
+      } else {
+        imageSource = "images/stop.png";     // stop sign
+        imageLabel = "Stop sign";
+      }
     });
   }
 
@@ -87,30 +77,46 @@ class _MyHomePageState extends State<MyHomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
-
-            Text(
-              'You have pushed the button this many times:',
-              style: TextStyle(fontSize: myFontSize),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(40, 0, 40, 12),
+              child: TextField(
+                controller: loginCtrl,
+                decoration: const InputDecoration(
+                  labelText: "Login name",
+                  border: OutlineInputBorder(),
+                ),
+              ),
             ),
-            Text(
-              '$myFontSize'' and the counter is ''$_counter',
-              style: TextStyle(fontSize: myFontSize),
+
+            Padding(
+              padding: const EdgeInsets.fromLTRB(40, 0, 40, 12),
+              child: TextField(
+                controller: passCtrl,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: "Password",
+                  border: OutlineInputBorder(),
+                ),
+              ),
             ),
 
-            Slider(
-              min: 10.0,
-              max: maxFontSize,
-              value: myFontSize,
-              onChanged: setNewFontSize,
+            ElevatedButton(
+              onPressed: doLogin,
+              child: const Text("Login"),
+            ),
+
+            const SizedBox(height: 16),
+
+            Semantics(
+              label: imageLabel,
+              child: Image.asset(
+                imageSource,
+                width: 300,
+                height: 300,
+              ),
             ),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _increment,
-        tooltip: 'Increase Font Size',
-        child: const Icon(Icons.add),
       ),
     );
   }
